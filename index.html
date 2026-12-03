@@ -1482,6 +1482,10 @@ async function loadDinner() {
   try {
     const res  = await fetch(SCRIPT_URL + "?action=dinner&t=" + Date.now());
     const data = await res.json();
+       if (data.status === "closed") {
+      document.getElementById("acc-dinner").style.display = "none";
+      return;
+    }
     if (data.status !== "ok") throw new Error("bad status");
     dn.menu  = data;
     dn.items = data.items || [];
